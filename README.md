@@ -27,7 +27,7 @@ Set up my Herdr customizations: clone https://github.com/MMShep97/herdr-config t
 Or by hand:
 
 ```sh
-gh repo clone MMShep97/herdr-config ~/repos/personal/herdr-config
+GH_TOKEN=$(gh auth token --user MMShep97) gh repo clone MMShep97/herdr-config ~/repos/personal/herdr-config
 ~/repos/personal/herdr-config/install.sh
 ```
 

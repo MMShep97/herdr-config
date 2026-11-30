@@ -27,7 +27,14 @@ This repo is the source of truth. Never edit only the installed copies.
 2. Edit files here, then run `./install.sh`. Herdr hot-reloads mods within a second.
 3. `herdr-app check ~/.config/herdr-app/mods/tab-changes` must pass, and `herdr-app status` must show `"errors": []`.
 4. Verify behavior in the running app (see "Testing" below), not just the check.
-5. Commit with Conventional Commits (`feat:`, `fix:`, `docs:` ...) and push. The `origin` remote is `https://MMShep97@github.com/MMShep97/herdr-config.git`; the username in the URL makes `gh` supply MMShep97's token.
+5. Commit with Conventional Commits (`feat:`, `fix:`, `docs:` ...) and push. `gh`'s git credential helper only serves the active `gh` account, which may be a work account. Before the first push from a fresh clone, give it a repo-local helper that uses MMShep97's token:
+
+   ```sh
+   git config --local --replace-all credential.https://github.com.helper ''
+   git config --local --add credential.https://github.com.helper '!f() { test "$1" = get && echo username=MMShep97 && echo "password=$(gh auth token --user MMShep97)"; }; f'
+   ```
+
+   For other `gh` calls against this repo, prefix them with `GH_TOKEN=$(gh auth token --user MMShep97)`.
 
 Rules:
 - Shipped Herdr layouts and mods are read-only (Herdr replaces them on start). Customize clones: `herdr-app do mod.clone '{"name":"<mod>","as":"<new>"}'`, and point `my-main` at the clone from `install.sh`.
